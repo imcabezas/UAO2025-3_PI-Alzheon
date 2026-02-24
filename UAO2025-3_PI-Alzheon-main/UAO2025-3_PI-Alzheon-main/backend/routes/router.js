@@ -9,6 +9,7 @@ import * as authController from '../controllers/authController.js';
 import * as pacienteController from '../controllers/pacienteController.js';
 import * as cuidadorController from '../controllers/cuidadorController.js';
 import * as medicoController from '../controllers/medicoController.js';
+import * as orientacionController from '../controllers/orientacionController.js';
 import { authMiddleware, requireRole } from '../middleware/auth.js';
 
 const router = express.Router();
@@ -506,6 +507,64 @@ router.get('/medico/pacientes/:pacienteId/reporte',
     authMiddleware,
     requireRole('medico'),
     medicoController.generarReporte
+);
+
+// ========== RUTAS DE ORIENTACIÓN TEMPORAL Y ESPACIAL ==========
+
+// Obtener test de orientación del día
+router.get('/paciente/orientacion',
+    authMiddleware,
+    requireRole('paciente'),
+    orientacionController.obtenerTestDelDia
+);
+
+// Responder una pregunta de orientación
+router.post('/paciente/orientacion/responder',
+    authMiddleware,
+    requireRole('paciente'),
+    orientacionController.responderPregunta
+);
+
+// Reiniciar mi test de orientación
+router.post('/paciente/orientacion/reiniciar',
+    authMiddleware,
+    requireRole('paciente'),
+    orientacionController.reiniciarMiTest
+);
+
+// Obtener historial de orientación
+router.get('/paciente/orientacion/historial',
+    authMiddleware,
+    requireRole('paciente'),
+    orientacionController.obtenerHistorial
+);
+
+// Obtener estadísticas de orientación
+router.get('/paciente/orientacion/estadisticas',
+    authMiddleware,
+    requireRole('paciente'),
+    orientacionController.obtenerEstadisticas
+);
+
+// Obtener un test completado
+router.get('/paciente/orientacion/:testId',
+    authMiddleware,
+    requireRole('paciente'),
+    orientacionController.obtenerTestCompletado
+);
+
+// Médico: obtener historial de orientación de un paciente
+router.get('/medico/pacientes/:pacienteId/orientacion',
+    authMiddleware,
+    requireRole('medico'),
+    orientacionController.obtenerHistorialPaciente
+);
+
+// Admin/Médico: reiniciar test del día de un paciente
+router.post('/medico/pacientes/:pacienteId/orientacion/reiniciar',
+    authMiddleware,
+    requireRole('medico'),
+    orientacionController.reiniciarTestDelDia
 );
 
 export default router;

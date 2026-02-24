@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
-import { HiArrowLeft, HiMicrophone, HiPhoto, HiUserPlus, HiBeaker } from 'react-icons/hi2'
+import { HiArrowLeft, HiMicrophone, HiPhoto, HiUserPlus, HiBeaker, HiSparkles } from 'react-icons/hi2'
 import {
   PatientDetails,
   MedicoPhoto,
@@ -12,6 +12,7 @@ import {
   fetchPatientRecordings,
 } from '../../../services/medicoApi'
 import { AnalisisCognitivoView } from './AnalisisCognitivoView'
+import { OrientacionMedico } from '../OrientacionMedico/OrientacionMedico'
 
 interface MedicoPatientDetailProps {
   caregivers: Caregiver[]
@@ -31,7 +32,7 @@ export const MedicoPatientDetail = ({
   const [loading, setLoading] = useState(true)
   const [showCaregiverModal, setShowCaregiverModal] = useState(false)
   const [selectedCaregiver, setSelectedCaregiver] = useState('')
-  const [activeTab, setActiveTab] = useState<'general' | 'fotos' | 'grabaciones' | 'analisis'>('general')
+  const [activeTab, setActiveTab] = useState<'general' | 'fotos' | 'grabaciones' | 'analisis' | 'orientacion'>('general')
 
   useEffect(() => {
     const loadData = async () => {
@@ -158,6 +159,17 @@ export const MedicoPatientDetail = ({
         >
           <HiBeaker className="text-xl" />
           Análisis Cognitivo
+        </button>
+        <button
+          onClick={() => setActiveTab('orientacion')}
+          className={`flex items-center gap-2 px-6 py-3 rounded-lg font-semibold transition-all ${
+            activeTab === 'orientacion'
+              ? 'glass-button text-white'
+              : 'bg-white/5 text-white/70 hover:bg-white/10'
+          }`}
+        >
+          <HiSparkles className="text-xl" />
+          Orientación
         </button>
       </div>
 
@@ -451,6 +463,11 @@ export const MedicoPatientDetail = ({
           pacienteId={pacienteId}
           pacienteNombre={patient.nombre}
         />
+      )}
+
+      {/* Orientación (Tab) */}
+      {activeTab === 'orientacion' && pacienteId && (
+        <OrientacionMedico pacienteId={pacienteId} />
       )}
 
       {/* Modal: Asignar Cuidador */}

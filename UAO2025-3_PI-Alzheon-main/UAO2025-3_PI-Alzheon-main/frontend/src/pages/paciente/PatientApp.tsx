@@ -6,6 +6,8 @@ import { PatientDashboard } from '../../components/Paciente/Dashboard/PatientDas
 import { PatientPhotos } from '../../components/Paciente/MisFotos/PatientPhotos'
 import { PatientRecordings } from '../../components/Paciente/MisGrabaciones/PatientRecordings'
 import { PatientSettings } from '../../components/Paciente/Configuracion/PatientSettings'
+import { TestOrientacion } from '../../components/Paciente/TestOrientacion/TestOrientacion'
+import { EstadisticasOrientacion } from '../../components/Paciente/TestOrientacion/EstadisticasOrientacion'
 import {
   PatientPhoto,
   PatientProfile,
@@ -265,6 +267,14 @@ export const PatientApp = () => {
                 onChangePassword={handleChangePassword}
               />
             }
+          />
+          <Route
+            path="orientacion"
+            element={<TestOrientacion />}
+          />
+          <Route
+            path="orientacion/estadisticas"
+            element={<EstadisticasOrientacion />}
           />
             <Route path="*" element={<Navigate to="dashboard" replace />} />
           </Routes>

@@ -3,7 +3,7 @@ import axios from 'axios'
 const API_BASE_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5500'
 
 export const cuidadorApiClient = axios.create({
-  baseURL: API_BASE_URL,
+  baseURL: `${API_BASE_URL}/api`,
   withCredentials: true,
 })
 
@@ -93,13 +93,13 @@ export interface UpdatePhotoPayload {
 
 // Obtener paciente asociado
 export const fetchAssociatedPatient = async (): Promise<PatientInfo> => {
-  const { data } = await cuidadorApiClient.get('/api/cuidador/paciente')
+  const { data } = await cuidadorApiClient.get('/cuidador/paciente')
   return data
 }
 
 // Obtener fotos del paciente
 export const fetchPatientPhotos = async (): Promise<CuidadorPhoto[]> => {
-  const { data } = await cuidadorApiClient.get('/api/cuidador/fotos')
+  const { data } = await cuidadorApiClient.get('/cuidador/fotos')
   return data
 }
 
@@ -114,14 +114,14 @@ export const createPatientPhoto = async (payload: CreatePhotoPayload): Promise<C
       formData.append('descripcion', payload.descripcion)
     }
 
-    const { data } = await cuidadorApiClient.post('/api/cuidador/fotos', formData, {
+    const { data } = await cuidadorApiClient.post('/cuidador/fotos', formData, {
       headers: { 'Content-Type': 'multipart/form-data' }
     })
     return data
   }
   
   // Si es una URL externa
-  const { data } = await cuidadorApiClient.post('/api/cuidador/fotos', {
+  const { data } = await cuidadorApiClient.post('/cuidador/fotos', {
     etiqueta: payload.etiqueta,
     url_contenido: payload.url_contenido,
     descripcion: payload.descripcion
@@ -131,34 +131,34 @@ export const createPatientPhoto = async (payload: CreatePhotoPayload): Promise<C
 
 // Actualizar foto
 export const updatePatientPhoto = async (photoId: string, payload: UpdatePhotoPayload): Promise<CuidadorPhoto> => {
-  const { data } = await cuidadorApiClient.put(`/api/cuidador/fotos/${photoId}`, payload)
+  const { data } = await cuidadorApiClient.put(`/cuidador/fotos/${photoId}`, payload)
   return data
 }
 
 // Eliminar foto
 export const deletePatientPhoto = async (photoId: string): Promise<void> => {
-  await cuidadorApiClient.delete(`/api/cuidador/fotos/${photoId}`)
+  await cuidadorApiClient.delete(`/cuidador/fotos/${photoId}`)
 }
 
 // Obtener grabaciones del paciente
 export const fetchPatientRecordings = async (): Promise<CuidadorRecording[]> => {
-  const { data } = await cuidadorApiClient.get('/api/cuidador/grabaciones')
+  const { data } = await cuidadorApiClient.get('/cuidador/grabaciones')
   return data
 }
 
 // Obtener grabaciones con análisis cognitivo (para línea de tiempo)
 export const fetchGrabaciones = async (): Promise<GrabacionConAnalisis[]> => {
-  const { data } = await cuidadorApiClient.get('/api/cuidador/grabaciones-con-analisis')
+  const { data } = await cuidadorApiClient.get('/cuidador/grabaciones-con-analisis')
   return data
 }
 
 // Obtener estadísticas
 export const fetchPatientStats = async (): Promise<PatientStats> => {
-  const { data } = await cuidadorApiClient.get('/api/cuidador/estadisticas')
+  const { data } = await cuidadorApiClient.get('/cuidador/estadisticas')
   return data
 }
 
 // Auto-asignar cuidador a paciente (para desarrollo/testing)
 export const assignCuidadorToPatient = async (pacienteId: string, cuidadorId: string): Promise<void> => {
-  await cuidadorApiClient.post(`/api/usuarios/${pacienteId}/cuidadores/${cuidadorId}`)
+  await cuidadorApiClient.post(`/usuarios/${pacienteId}/cuidadores/${cuidadorId}`)
 }

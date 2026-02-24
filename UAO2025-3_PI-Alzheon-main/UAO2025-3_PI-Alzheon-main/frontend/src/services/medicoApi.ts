@@ -3,7 +3,7 @@ import axios from 'axios'
 const API_BASE_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5500'
 
 export const medicoApiClient = axios.create({
-  baseURL: API_BASE_URL,
+  baseURL: `${API_BASE_URL}/api`,
   withCredentials: true,
 })
 
@@ -188,48 +188,48 @@ export interface ReporteCognitivo {
 
 // Obtener estadísticas generales del médico
 export const fetchDoctorStats = async (): Promise<DoctorStats> => {
-  const { data } = await medicoApiClient.get('/api/medico/estadisticas')
+  const { data } = await medicoApiClient.get('/medico/estadisticas')
   return data
 }
 
 // Obtener todos los pacientes asignados
 export const fetchAssignedPatients = async (): Promise<MedicoPatient[]> => {
-  const { data } = await medicoApiClient.get('/api/medico/pacientes')
+  const { data } = await medicoApiClient.get('/medico/pacientes')
   return data
 }
 
 // Obtener detalles de un paciente
 export const fetchPatientDetails = async (pacienteId: string): Promise<PatientDetails> => {
-  const { data } = await medicoApiClient.get(`/api/medico/pacientes/${pacienteId}`)
+  const { data } = await medicoApiClient.get(`/medico/pacientes/${pacienteId}`)
   return data
 }
 
 // Obtener fotos de un paciente
 export const fetchPatientPhotos = async (pacienteId: string): Promise<MedicoPhoto[]> => {
-  const { data } = await medicoApiClient.get(`/api/medico/pacientes/${pacienteId}/fotos`)
+  const { data } = await medicoApiClient.get(`/medico/pacientes/${pacienteId}/fotos`)
   return data
 }
 
 // Obtener grabaciones de un paciente
 export const fetchPatientRecordings = async (pacienteId: string): Promise<MedicoRecording[]> => {
-  const { data } = await medicoApiClient.get(`/api/medico/pacientes/${pacienteId}/grabaciones`)
+  const { data } = await medicoApiClient.get(`/medico/pacientes/${pacienteId}/grabaciones`)
   return data
 }
 
 // Obtener todos los pacientes disponibles
 export const fetchAvailablePatients = async (): Promise<MedicoPatient[]> => {
-  const { data } = await medicoApiClient.get('/api/medico/pacientes/disponibles')
+  const { data } = await medicoApiClient.get('/medico/pacientes/disponibles')
   return data
 }
 
 // Asignar paciente al médico
 export const assignPatient = async (pacienteId: string): Promise<void> => {
-  await medicoApiClient.post('/api/medico/pacientes', { pacienteId })
+  await medicoApiClient.post('/medico/pacientes', { pacienteId })
 }
 
 // Desasignar paciente
 export const unassignPatient = async (pacienteId: string): Promise<void> => {
-  await medicoApiClient.delete(`/api/medico/pacientes/${pacienteId}`)
+  await medicoApiClient.delete(`/medico/pacientes/${pacienteId}`)
 }
 
 // Actualizar información de un paciente
@@ -238,7 +238,7 @@ export const updatePatientInfo = async (
   data: { nombre: string; email: string }
 ): Promise<PatientDetails> => {
   const { data: updatedPatient } = await medicoApiClient.put(
-    `/api/medico/pacientes/${pacienteId}`,
+    `/medico/pacientes/${pacienteId}`,
     data
   )
   return updatedPatient
@@ -246,7 +246,7 @@ export const updatePatientInfo = async (
 
 // Obtener cuidadores disponibles
 export const fetchAvailableCaregivers = async (): Promise<Caregiver[]> => {
-  const { data } = await medicoApiClient.get('/api/medico/cuidadores')
+  const { data } = await medicoApiClient.get('/medico/cuidadores')
   return data
 }
 
@@ -255,7 +255,7 @@ export const assignCaregiverToPatient = async (
   pacienteId: string,
   cuidadorId: string
 ): Promise<void> => {
-  await medicoApiClient.post('/api/medico/asignar-cuidador', {
+  await medicoApiClient.post('/medico/asignar-cuidador', {
     pacienteId,
     cuidadorId,
   })
@@ -265,7 +265,7 @@ export const assignCaregiverToPatient = async (
 
 // Obtener línea base cognitiva de un paciente
 export const fetchLineaBase = async (pacienteId: string): Promise<AnalisisCognitivo> => {
-  const { data } = await medicoApiClient.get(`/api/medico/pacientes/${pacienteId}/linea-base`)
+  const { data } = await medicoApiClient.get(`/medico/pacientes/${pacienteId}/linea-base`)
   return data
 }
 
@@ -282,7 +282,7 @@ export const fetchAnalisisCognitivo = async (
   promedios: CognitiveMetrics & { puntuacionGlobal: number }
   total: number
 }> => {
-  const { data } = await medicoApiClient.get(`/api/medico/pacientes/${pacienteId}/analisis`, {
+  const { data } = await medicoApiClient.get(`/medico/pacientes/${pacienteId}/analisis`, {
     params,
   })
   return data
@@ -290,7 +290,7 @@ export const fetchAnalisisCognitivo = async (
 
 // Obtener alertas cognitivas no leídas
 export const fetchAlertas = async (): Promise<AlertaCognitiva[]> => {
-  const { data } = await medicoApiClient.get('/api/medico/alertas')
+  const { data } = await medicoApiClient.get('/medico/alertas')
   return data
 }
 
@@ -302,13 +302,13 @@ export const fetchHistorialAlertas = async (params?: {
   fechaInicio?: string
   fechaFin?: string
 }): Promise<AlertaCognitiva[]> => {
-  const { data } = await medicoApiClient.get('/api/medico/alertas/historial', { params })
+  const { data } = await medicoApiClient.get('/medico/alertas/historial', { params })
   return data
 }
 
 // Marcar alerta como leída
 export const marcarAlertaLeida = async (alertaId: string): Promise<AlertaCognitiva> => {
-  const { data } = await medicoApiClient.post(`/api/medico/alertas/${alertaId}/leer`)
+  const { data } = await medicoApiClient.post(`/medico/alertas/${alertaId}/leer`)
   return data
 }
 
@@ -320,7 +320,7 @@ export const registrarAccionAlerta = async (
     descripcion: string
   }
 ): Promise<AlertaCognitiva> => {
-  const { data } = await medicoApiClient.post(`/api/medico/alertas/${alertaId}/accion`, accion)
+  const { data } = await medicoApiClient.post(`/medico/alertas/${alertaId}/accion`, accion)
   return data
 }
 
@@ -334,7 +334,7 @@ export const actualizarUmbrales = async (config: {
     critica: { min: number; max: number }
   }
 }): Promise<void> => {
-  await medicoApiClient.put('/api/medico/configuracion/umbrales', config)
+  await medicoApiClient.put('/medico/configuracion/umbrales', config)
 }
 
 // Generar reporte completo de un paciente
@@ -347,7 +347,7 @@ export const generarReporte = async (
     encriptar?: boolean
   }
 ): Promise<Blob> => {
-  const response = await medicoApiClient.get(`/api/medico/pacientes/${pacienteId}/reporte`, {
+  const response = await medicoApiClient.get(`/medico/pacientes/${pacienteId}/reporte`, {
     params,
     responseType: 'blob', // Importante: recibir como blob
   })

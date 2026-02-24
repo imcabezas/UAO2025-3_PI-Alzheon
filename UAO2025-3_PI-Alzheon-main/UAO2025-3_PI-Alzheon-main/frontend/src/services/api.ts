@@ -44,7 +44,7 @@ export interface UploadRecordingPayload {
   descripcionTexto?: string
 }
 
-const API_BASE_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:3001'
+const API_BASE_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5500'
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
